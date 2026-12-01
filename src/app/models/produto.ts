@@ -22,3 +22,7 @@ export const PRODUTOS: Produto[] = [
   {id: 8, nome: 'Guia do Barista', preco: 69.90, categoria: 'livros', estoque: 7, desconto: 0.10, lancamento: '2026-11-08', icone: '📚'},
   {id: 9, nome: 'Histórias do Café', preco: 39.90, categoria: 'livros', estoque: 0, desconto: 0, lancamento: '2026-11-05', icone: '☕'},
 ]
+
+export function precoFinal(p: Produto): number { 
+    return p.preco * (1 - p.desconto);
+}

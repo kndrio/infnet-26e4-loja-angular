@@ -1,17 +1,20 @@
-import { Component, computed, signal } from '@angular/core';
-import { CurrencyPipe } from '@angular/common';
+import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ProdutoCard } from './produto-card/produto-card';
 import { Destaque } from './diretivas/destaques';
 import {Categoria, Produto, PRODUTOS} from './models/produto';
+import { Carrinho } from './core/carrinho';
 
 @Component({
-  imports: [FormsModule, CurrencyPipe, ProdutoCard, Destaque],
+  imports: [FormsModule, ProdutoCard, Destaque],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App {
+
+  protected readonly carrinho = inject(Carrinho);
+
   protected readonly titulo = signal('Loja do Café');
   protected readonly produtos = signal<Produto[]>(PRODUTOS);
 
@@ -21,7 +24,6 @@ export class App {
 
   //estados a partir dos filhos
   protected readonly emDestaque = signal<string | null>(null);
-  protected readonly carrinho = signal<Produto[]>([]);
   protected readonly favoritos = signal<Record<number, boolean>>({});
 
   protected filtrados = computed(() => {
@@ -32,18 +34,6 @@ export class App {
     )
   })
 
-
-  protected readonly total = computed(() =>
-    this.carrinho().reduce((soma, p) => soma + p.preco * (1 - p.desconto), 0),
-  )
-
-  protected noCarrinho(produto: Produto):void {
-      this.carrinho.update((itens) => [...itens, produto]);
-  }
-
-  protected limpar(): void{
-    this.carrinho.set([]);
-  }
 
   protected isfavorito(id: number):boolean {
     return this.favoritos()[id] ?? false;

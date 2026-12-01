@@ -33,7 +33,6 @@
     <article appDestaque [destaqueFixo]="primeiro" (destaqueMudou)="emDestaque.set($event ? p. nome : null)">
       <app-produto-card
       [produto]="p"
-      (adicionar)="noCarrinho($event)"
       [favorito]="isfavorito(p.id)"
       (favoritoChange)="setFavorito(p.id, $event)"
       />
@@ -44,13 +43,7 @@
 </section>
 
 <aside class="rounded-xl bg-slate-900 p-4 text-white" >
-@if(carrinho().length > 0){
-  <p>
-    {{carrinho().length}} item(s) no carrinho | Total: <b>{{total() | currency: 'BRL' }}</b>
-  </p>
-} @else {
-  <p>Selecione alguns itens para o seu carrinho!</p>
-}
+
 </aside>
 
 </main>
