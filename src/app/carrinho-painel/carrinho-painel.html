@@ -1,0 +1,30 @@
+<aside class="rounded-xl bg-slate-900 p-4 text-white" aria-label="Carrinho">
+  <h2 class="mb-2 font-semibold">Carrinho</h2>
+ 
+  @if (carrinho.quantidade() > 0) {
+    <ul class="mb-3 flex flex-col gap-1 text-sm">
+      @for (linha of carrinho.linhas(); track linha.produto.id) {
+        <li class="flex justify-between gap-3">
+          <span>{{ linha.quantidade }}× {{ linha.produto.nome }}</span>
+          <span>
+            {{ linha.subtotal | currency: 'BRL' }}
+            <button type="button" class="ml-2 rounded px-2 hover:bg-slate-700"
+                    (click)="carrinho.remover(linha.produto.id)">[ − ] </button>
+          </span>
+        </li>
+      }
+    </ul>
+ 
+    <p class="text-sm text-slate-300">Subtotal: {{ carrinho.subtotal() | currency: 'BRL' }}</p>
+    <p class="text-sm text-slate-300">
+      Frete: {{ carrinho.frete() === 0 ? 'grátis' : (carrinho.frete() | currency: 'BRL') }}
+      @if (carrinho.faltaParaFreteGratis() > 0) {
+        · faltam {{ carrinho.faltaParaFreteGratis() | currency: 'BRL' }} para frete grátis
+      }
+    </p>
+    <p class="mt-1 text-lg">Total: <b>{{ carrinho.total() | currency: 'BRL' }}</b></p>
+    <button type="button" class="mt-2 underline" (click)="carrinho.limpar()">Esvaziar</button>
+  } @else {
+    <p>Carrinho vazio</p>
+  }
+</aside>
