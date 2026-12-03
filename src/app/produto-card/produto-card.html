@@ -22,7 +22,7 @@
 
     }
     <p class="text-xl font-bold text-slate-900">
-        {{precoFinal() | currency : 'BRL' }}
+        {{precoFinal() | currency }}
     </p>
     @if (produto().desconto > 0) {
         <p class="text-sm text-emerald-700">

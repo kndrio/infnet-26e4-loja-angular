@@ -1,14 +1,13 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { CurrencyPipe} from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ProdutoCard } from './produto-card/produto-card';
-import { Destaque } from './diretivas/destaques';
+import { UiModule } from './ui/ui-module';
 import {Categoria, Produto, PRODUTOS} from './models/produto';
 import { Carrinho } from './core/carrinho';
 import { CarrinhoPainel } from './carrinho-painel/carrinho-painel';
 
 @Component({
-  imports: [FormsModule, ProdutoCard, Destaque, CurrencyPipe, CarrinhoPainel],
+  imports: [FormsModule, ProdutoCard, CarrinhoPainel, UiModule],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',

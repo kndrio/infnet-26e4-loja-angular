@@ -1,10 +1,11 @@
 import { Component, computed, input, model, output } from '@angular/core';
 import { CurrencyPipe, DatePipe, PercentPipe, UpperCasePipe } from '@angular/common';
 import { Produto } from '../models/produto';
-import { ParcelasPipe } from '../pipes/parcelas';
+import { UiModule } from '../ui/ui-module';
+
 
 @Component({
-  imports: [ CurrencyPipe, DatePipe, PercentPipe, UpperCasePipe, ParcelasPipe],
+  imports: [ CurrencyPipe, DatePipe, PercentPipe, UpperCasePipe, UiModule],
   selector: 'app-produto-card',
   styleUrl: './produto-card.css',
   templateUrl: './produto-card.html',
