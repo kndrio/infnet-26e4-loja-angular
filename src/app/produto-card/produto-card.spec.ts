@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { PRODUTOS } from '../models/produto';
 import { ProdutoCard } from './produto-card';
 
 describe('ProdutoCard', () => {
@@ -12,6 +13,7 @@ describe('ProdutoCard', () => {
 
     fixture = TestBed.createComponent(ProdutoCard);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('produto', PRODUTOS[0]);
     await fixture.whenStable();
   });
 

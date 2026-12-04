@@ -9,7 +9,7 @@
     <label  class="flex flex-col text-sm text-slate-700">
       Buscar
     </label>
-    <input class="rounded border border-slate-300 px-3 py-2" [(ngModel)]="busca" placeholder="ex.: Café..."/>
+    <input class="rounded border border-slate-300 px-3 py-2" [formControl]="busca" placeholder="ex.: Café..."/>
 
 
     <div lass="flex gap-2" role="group" aria-label="Categorias">
@@ -29,6 +29,12 @@
 
   </p>
 
+  @if (erro()) {
+    <p class="rounded bg-red-50 text-red-800 p3" role="alert">Erro ao carregar produtos</p>
+  } @else {
+    <p class="text-slate-500">Carregando produtos...</p>
+  }
+
 <section class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-label="Produtos">
   @for (p of filtrados(); track p.id; let i = $index, primeiro = $first) {
     <article appDestaque [destaqueFixo]="primeiro" (destaqueMudou)="emDestaque.set($event ? p. nome : null)">
@@ -40,7 +46,7 @@
       />
     </article>
   } @empty {
-    <p> Nenhum produto foi encontrado para "{{ busca() }}"</p>
+    <p> Nenhum produto foi encontrado para "{{ termo() }}"</p>
   }
 </section>
 

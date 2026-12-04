@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "nome": "Café Tradicional",
+    "preco": 25.9,
+    "categoria": "cafe",
+    "estoque": 12,
+    "desconto": 0.0,
+    "lancamento": "2026-11-26",
+    "icone": "☕"
+  },
+  {
+    "id": 2,
+    "nome": "Café Especial",
+    "preco": 35.9,
+    "categoria": "cafe",
+    "estoque": 6,
+    "desconto": 0.1,
+    "lancamento": "2026-11-26",
+    "icone": "🫘"
+  },
+  {
+    "id": 3,
+    "nome": "Café Gourmet",
+    "preco": 45.9,
+    "categoria": "cafe",
+    "estoque": 0,
+    "desconto": 0.0,
+    "lancamento": "2026-11-26",
+    "icone": "🥇"
+  },
+  {
+    "id": 4,
+    "nome": "Cafeteira Italiana",
+    "preco": 89.9,
+    "categoria": "acessorios",
+    "estoque": 8,
+    "desconto": 0.15,
+    "lancamento": "2026-11-20",
+    "icone": "🏺"
+  },
+  {
+    "id": 5,
+    "nome": "Copo Térmico",
+    "preco": 49.9,
+    "categoria": "acessorios",
+    "estoque": 15,
+    "desconto": 0.0,
+    "lancamento": "2026-11-18",
+    "icone": "🥤"
+  },
+  {
+    "id": 6,
+    "nome": "Moedor de Café",
+    "preco": 129.9,
+    "categoria": "acessorios",
+    "estoque": 4,
+    "desconto": 0.2,
+    "lancamento": "2026-11-15",
+    "icone": "⚙️"
+  },
+  {
+    "id": 7,
+    "nome": "O Mundo do Café",
+    "preco": 59.9,
+    "categoria": "livros",
+    "estoque": 10,
+    "desconto": 0.0,
+    "lancamento": "2026-11-10",
+    "icone": "📖"
+  },
+  {
+    "id": 8,
+    "nome": "Guia do Barista",
+    "preco": 69.9,
+    "categoria": "livros",
+    "estoque": 7,
+    "desconto": 0.1,
+    "lancamento": "2026-11-08",
+    "icone": "📚"
+  },
+  {
+    "id": 9,
+    "nome": "Histórias do Café",
+    "preco": 39.9,
+    "categoria": "livros",
+    "estoque": 0,
+    "desconto": 0.0,
+    "lancamento": "2026-11-05",
+    "icone": "☕"
+  }
+]
