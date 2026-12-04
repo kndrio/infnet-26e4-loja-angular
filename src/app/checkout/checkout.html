@@ -1,0 +1,36 @@
+@if (confirmado(); as mensagem) {
+  <p class="rounded-xl bg-emerald-50 p-4 text-emerald-900">{{ mensagem }}</p>
+}
+
+@if (carrinho.quantidade() > 0) {
+  <!-- [formGroup] liga o <form> ao FormGroup; formControlName liga cada campo -->
+  <form class="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4"
+        [formGroup]="form" (ngSubmit)="finalizar()">
+    <h2 class="font-semibold">Finalizar compra</h2>
+
+    <label class="flex flex-col text-sm">Nome completo
+      <input class="rounded border border-slate-300 px-3 py-2" formControlName="nome" />
+      @if (erro('nome')) {
+        <span class="text-xs text-red-700">
+          {{ form.controls.nome.hasError('required') ? 'Informe o nome.' : 'Informe nome e sobrenome.' }}
+        </span>
+      }
+    </label>
+
+    <label class="flex flex-col text-sm">E-mail
+      <input class="rounded border border-slate-300 px-3 py-2" type="email" formControlName="email" />
+      @if (erro('email')) { <span class="text-xs text-red-700">E-mail inválido.</span> }
+    </label>
+
+    <label class="flex flex-col text-sm">CEP
+      <input class="rounded border border-slate-300 px-3 py-2" formControlName="cep" placeholder="00000-000" />
+      @if (erro('cep')) { <span class="text-xs text-red-700">Use o formato 00000-000.</span> }
+    </label>
+
+    <button type="submit" class="rounded-lg bg-amber-500 px-3 py-2 font-semibold">
+      Pagar {{ carrinho.total() | currency }}
+    </button>
+    <!-- útil na aula: o estado do formulário muda enquanto digita -->
+    <p class="text-xs text-slate-400">form.status: {{ form.status }}</p>
+  </form>
+}

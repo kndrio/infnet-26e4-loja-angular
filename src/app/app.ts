@@ -8,9 +8,10 @@ import { Categoria } from './models/produto';
 import { Carrinho } from './core/carrinho';
 import { Catalogo } from './core/catalogo';
 import { CarrinhoPainel } from './carrinho-painel/carrinho-painel';
+import { Checkout } from './checkout/checkout';
 
 @Component({
-  imports: [ReactiveFormsModule, ProdutoCard, CarrinhoPainel, UiModule],
+  imports: [ReactiveFormsModule, ProdutoCard, CarrinhoPainel, Checkout, UiModule],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
