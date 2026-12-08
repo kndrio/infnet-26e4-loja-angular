@@ -30,7 +30,8 @@
     <button type="submit" class="rounded-lg bg-amber-500 px-3 py-2 font-semibold">
       Pagar {{ carrinho.total() | currency }}
     </button>
-    <!-- útil na aula: o estado do formulário muda enquanto digita -->
-    <p class="text-xs text-slate-400">form.status: {{ form.status }}</p>
   </form>
+}
+@if (!confirmado() && carrinho.quantidade() === 0) {
+  <p class="rounded-xl bg-slate-50 p-4 text-slate-700">Seu Carrinho está vazio. <a routerLink="/" class="underline">Voltar para loja.</a></p>
 }

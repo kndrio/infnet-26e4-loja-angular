@@ -1,6 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
 import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { Carrinho } from '../core/carrinho';
 
 // VALIDADOR CUSTOMIZADO: uma função que recebe o campo
@@ -12,7 +13,7 @@ function nomeCompleto(campo: AbstractControl): ValidationErrors | null {
 
 @Component({
   selector: 'app-checkout',
-  imports: [ReactiveFormsModule, CurrencyPipe],
+  imports: [ReactiveFormsModule, CurrencyPipe, RouterLink],
   templateUrl: './checkout.html',
   styleUrl: './checkout.css',
 })

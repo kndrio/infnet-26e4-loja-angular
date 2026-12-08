@@ -1,0 +1,44 @@
+<p class="text-slate-600">{{ filtrados().length }} de {{ produtos().length }} produtos</p>
+ 
+  <section class="flex flex-wrap items-center gap-3" aria-label="Filtros">
+    <label  class="flex flex-col text-sm text-slate-700">
+      Buscar
+    </label>
+    <input class="rounded border border-slate-300 px-3 py-2" [formControl]="busca" placeholder="ex.: Café..."/>
+ 
+ 
+    <div lass="flex gap-2" role="group" aria-label="Categorias">
+      @for (cat of categorias; track cat){
+        <button type="button" 
+        class="rounded-full border px-3 py-1 text-sm" 
+        (click)="categoria.set(cat)"
+        >
+        {{cat}}
+        </button>
+      }
+    </div>
+  </section>
+ 
+  <p class="h-6 text-sm text-slate-500">
+    @if (emDestaque(); as nome) {Olhando agora: <b>{{ nome }}</b>}
+ 
+  </p>
+ 
+@if (erro()) {
+  <p class="rounded bg-red-50 p-3 text-red-800" role="alert">Não foi possível carregar os produtos.</p>
+}
+ 
+<section class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-label="Produtos">
+  @for (p of filtrados(); track p.id; let i = $index, primeiro = $first) {
+    <article appDestaque [destaqueFixo]="primeiro" (destaqueMudou)="emDestaque.set($event ? p. nome : null)">
+      <app-produto-card
+      [produto]="p"
+      [favorito]="isfavorito(p.id)"
+      (favoritoChange)="setFavorito(p.id, $event)"
+      (adicionar)="carrinho.adicionar($event)"
+      />
+    </article>
+  } @empty {
+    <p> Nenhum produto foi encontrado para "{{ termo() }}"</p>
+  }
+</section>

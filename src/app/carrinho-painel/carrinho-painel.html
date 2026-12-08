@@ -24,6 +24,9 @@
     </p>
     <p class="mt-1 text-lg">Total: <b>{{ carrinho.total() | currency: 'BRL' }}</b></p>
     <button type="button" class="mt-2 underline" (click)="carrinho.limpar()">Esvaziar</button>
+
+
+    <a routerLink="/checkout" class="mt-2 block rounded bg-amber-500 px-3 py-2 text-center font-semibold text-slate-900 hover:bg-amber-600">Checkout</a>
   } @else {
     <p>Carrinho vazio</p>
   }
