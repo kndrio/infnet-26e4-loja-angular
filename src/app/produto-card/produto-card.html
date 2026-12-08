@@ -13,7 +13,7 @@
 
     </div>
 
-    <h3 class="font-semibold text-slate-800"> {{ produto().nome | uppercase }} </h3>
+    <h3 class="font-semibold text-slate-800"> <a [routerLink]="['/produto', produto().id]" class="hover:underline"> {{ produto().nome | uppercase }} </a> </h3>
     @switch (produto().categoria){
         @case ('cafe') {<span>Café</span>}
         @case ('acessorios') {<span>Acessórios</span>}
