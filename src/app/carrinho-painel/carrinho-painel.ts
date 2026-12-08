@@ -1,6 +1,8 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { CurrencyPipe } from '@angular/common';
-import { RouterLink } from '@angular/router';
+import { NavigationEnd, Router, RouterLink } from '@angular/router';
+import { filter, map } from 'rxjs';
 import { Carrinho } from '../core/carrinho';
 
 @Component({
@@ -11,4 +13,15 @@ import { Carrinho } from '../core/carrinho';
 })
 export class CarrinhoPainel {
   protected readonly carrinho = inject(Carrinho);
+  private readonly router = inject(Router);
+
+  private readonly url = toSignal(
+    this.router.events.pipe(
+      filter((e) => e instanceof NavigationEnd),
+      map((e) => e.urlAfterRedirects),
+    ),
+    { initialValue: this.router.url },
+  );
+
+  protected readonly noCheckout = computed(() => this.url().split(/[?#]/)[0] === '/checkout');
 }

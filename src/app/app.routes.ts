@@ -9,7 +9,7 @@ export const routes: Routes = [
         canActivate: [carrinhoComItensGuard],
         title: 'Finalizar compra' },
     { path: 'produto', 
-        loadComponent: () => import('./produto-detalhe/produto-detalhe').then((m) => m.PRODUTO_ROUTES),
-        title: 'Detalhes do produto' },
+         // loadChildren: carrega um BLOCO de rotas (uma feature inteira) sob demanda.
+        loadChildren: () => import('./produto-detalhe/produto.routes').then((m) => m.PRODUTO_ROUTES) },
     { path: '**', redirectTo: '' }
 ];
