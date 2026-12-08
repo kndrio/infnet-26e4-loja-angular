@@ -1,5 +1,6 @@
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { App } from './app';
 import { ConsoleLogger, Logger } from './core/log';
 
@@ -7,7 +8,7 @@ describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [{ provide: Logger, useClass: ConsoleLogger, provideHttpClientTesting }],
+      providers: [{ provide: Logger, useClass: ConsoleLogger, provideHttpClientTesting }, provideRouter([])],
     })
       .compileComponents();
   });

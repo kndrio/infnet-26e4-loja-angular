@@ -1,5 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { Vitrine } from './vitrine';
+import { ConsoleLogger, Logger } from '../core/log';
 
 describe('Vitrine', () => {
   let component: Vitrine;
@@ -8,6 +10,7 @@ describe('Vitrine', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Vitrine],
+      providers: [{ provide: Logger, useClass: ConsoleLogger }, provideHttpClientTesting()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(Vitrine);
