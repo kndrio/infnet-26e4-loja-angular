@@ -1,12 +1,15 @@
 import { Routes } from '@angular/router';
 import { Vitrine } from './vitrine/vitrine';
-import { Checkout } from './checkout/checkout';
-import { ProdutoDetalhe } from './produto-detalhe/produto-detalhe';
-
+import { carrinhoComItensGuard } from './core/carrinho-com-itens-guard';
 
 export const routes: Routes = [
     { path: '', component: Vitrine, title: 'Loja do Café;' },
-    { path: 'checkout', component: Checkout, title: 'Finalizar compra' },
-    { path: 'produto/:id', component: ProdutoDetalhe, title: 'Detalhes do produto' },
+    { path: 'checkout', 
+        loadComponent: () => import('./checkout/checkout').then((m) => m.Checkout),
+        canActivate: [carrinhoComItensGuard],
+        title: 'Finalizar compra' },
+    { path: 'produto', 
+        loadComponent: () => import('./produto-detalhe/produto-detalhe').then((m) => m.PRODUTO_ROUTES),
+        title: 'Detalhes do produto' },
     { path: '**', redirectTo: '' }
 ];
